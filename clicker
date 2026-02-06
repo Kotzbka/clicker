@@ -1,0 +1,263 @@
+import keyboard
+import pyautogui as pg
+import sys
+import threading
+from tkinter import Tk, Button, Label, StringVar, Frame
+
+# --- Глобальные переменные ---
+script_running = False
+current_mode = 1  # 1 или 2, по умолчанию Режим 1
+
+# --- Создание графического интерфейса ---
+root = Tk()
+root.title("Управление скриптом")
+root.geometry("250x250") # Зададим размер окна
+
+# Переменные для текста в интерфейсе
+position_str = StringVar()
+position_str.set("Координаты: X: ---- Y: ----")
+status_str = StringVar()
+status_str.set("Скрипт на паузе")
+mode_str = StringVar()
+mode_str.set(f"Активен: Режим {current_mode}")
+
+# --- Функции для горячих клавиш ---
+
+def on_try():
+    if script_running:
+        x, y = pg.position()
+        positionStr = 'X: ' + str(x).rjust(4) + ' Y: ' + str(y).rjust(4)
+        print(positionStr)  # Вывод в консоль
+        position_str.set(f"Координаты: {positionStr}")  # Обновление текста в интерфейсе
+    return
+
+# Функции с логикой для двух режимов
+def on_a():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.press('left')
+        elif current_mode == 2:
+            pg.press('left')  # Обновленные координаты для q в режиме 2
+        pg.moveTo(x, y)
+    return
+
+def on_d():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.press('right')
+        elif current_mode == 2:
+            pg.press('right')
+        pg.moveTo(x, y)
+    return
+
+def on_q():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(125, 944)
+        elif current_mode == 2:
+            pg.click(1623, 194)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_w():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1119, y=211)
+        elif current_mode == 2:
+            pg.moveTo(x=1202, y=253)
+            pg.scroll(400)
+            pg.click(x=1202, y=253)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_s():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+        elif current_mode == 2:
+            pg.moveTo(x=1282, y=400)
+            pg.scroll(700)
+            pg.click(x=1282, y=268)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_x(): 
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+            pg.moveTo(x, y)
+        elif current_mode == 2:
+            pg.moveTo(x=1282, y=400)
+            pg.scroll(800)
+            pg.click(x=1282, y=268)
+            pg.scroll(-700)
+        pg.moveTo(x, y)
+    return
+
+
+def on_t():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+            pg.click(x=1015, y=858)
+        elif current_mode == 2:
+            pg.moveTo(x=1282, y=400)
+            pg.scroll(800)
+            pg.click(x=1282, y=268)
+            pg.scroll(-700)
+            pg.click(x=1219, y=538)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_y():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+            pg.click(x=1018, y=904)
+        elif current_mode == 2:
+            pg.moveTo(x=1264, y=638)
+            pg.scroll(800)
+            pg.click(x=1282, y=268)
+            pg.scroll(-2500)
+            pg.click(x=1273, y=596)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_u():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+            pg.click(x=1019, y=956)
+        elif current_mode == 2:
+            pg.moveTo(x=1282, y=400)
+            pg.scroll(800)
+            pg.click(x=1282, y=268)
+            pg.scroll(-700)
+            pg.click(x=1264, y=629)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_4():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 2:
+            pg.click(x=1837, y=991)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+def on_3():
+    if script_running:
+        x, y = pg.position()
+        if current_mode == 1:
+            pg.click(x=1860, y=215)
+            pg.click(x=1019, y=956)
+        elif current_mode == 2:
+            pg.moveTo(x=1282, y=400)
+            pg.scroll(800)
+            pg.click(x=1282, y=268)
+            pg.scroll(-700)
+            pg.click(x=1260, y=767)  # Обновленные координаты
+        pg.moveTo(x, y)
+    return
+
+# Функции, одинаковые для обоих режимов
+def on_e():
+    if script_running:
+        x, y = pg.position()
+        pg.click(x=176, y=21)
+        pg.moveTo(x, y)
+    return
+
+def on_2():
+    if script_running:
+        x, y = pg.position()
+        pg.click(button='right', x=218, y=19)
+        pg.click(330, 332)
+        pg.moveTo(x, y)
+        print("Функция на кнопке 2 выполнена")
+    return
+
+# --- Функции для управления состоянием скрипта ---
+def start_script():
+    global script_running
+    script_running = True
+    status_label.config(fg="green")
+    status_str.set("Скрипт запущен")
+
+def pause_script():
+    global script_running
+    script_running = False
+    status_label.config(fg="red")
+    status_str.set("Скрипт на паузе")
+
+def set_mode(mode_number):
+    global current_mode
+    current_mode = mode_number
+    mode_str.set(f"Активен: Режим {current_mode}")
+    print(f"Переключено на Режим {current_mode}")
+
+
+# --- Настройка виджетов интерфейса ---
+
+# Метка для отображения состояния скрипта
+status_label = Label(root, textvariable=status_str, fg="red", font=("Arial", 12, "bold"))
+status_label.pack(pady=5)
+
+# Метка для отображения координат
+coords_label = Label(root, textvariable=position_str, font=("Arial", 10))
+coords_label.pack(pady=5)
+
+# Кнопки управления (Старт/Пауза)
+control_frame = Frame(root)
+control_frame.pack(pady=5)
+start_button = Button(control_frame, text="Запустить", command=start_script)
+start_button.pack(side="left", padx=5)
+pause_button = Button(control_frame, text="Пауза", command=pause_script)
+pause_button.pack(side="left", padx=5)
+
+# Метка для отображения выбранного режима
+mode_label = Label(root, textvariable=mode_str, font=("Arial", 12, "bold"), fg="blue")
+mode_label.pack(pady=(10, 5))
+
+# Кнопки выбора режима
+mode_frame = Frame(root)
+mode_frame.pack(pady=5)
+mode1_button = Button(mode_frame, text="Режим 1", command=lambda: set_mode(1))
+mode1_button.pack(side="left", padx=5)
+mode2_button = Button(mode_frame, text="Режим 2", command=lambda: set_mode(2))
+mode2_button.pack(side="left", padx=5)
+
+# --- Назначение горячих клавиш ---
+keyboard.add_hotkey('1', on_try)
+keyboard.add_hotkey('a', on_a)
+keyboard.add_hotkey('d', on_d)
+keyboard.add_hotkey('q', on_q)
+keyboard.add_hotkey('e', on_e)
+keyboard.add_hotkey('w', on_w)
+keyboard.add_hotkey('s', on_s)
+keyboard.add_hotkey('x', on_x)
+keyboard.add_hotkey('t', on_t)
+keyboard.add_hotkey('y', on_y)
+keyboard.add_hotkey('u', on_u)
+keyboard.add_hotkey('2', on_2)
+keyboard.add_hotkey('3', on_3)
+keyboard.add_hotkey('4', on_4)
+# --- Запуск потока для обработки событий клавиатуры ---
+def keyboard_listener():
+    keyboard.wait()
+
+keyboard_thread = threading.Thread(target=keyboard_listener)
+keyboard_thread.daemon = True
+keyboard_thread.start()
+
+# --- Запуск основного цикла интерфейса ---
+root.mainloop()
